@@ -1,4 +1,4 @@
-# Cursor theme. The theme comes from the standalone flake in ~/NixConfiguration/Cursor.
+# Cursor theme. The package and the module come from github:999avelyzzzz/thedot-flake.
 { ... }:
 
 {

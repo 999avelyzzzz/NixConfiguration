@@ -9,7 +9,7 @@
       cursor.size = 24;
       keyboard.layout = "it";
     };
-    # Same cursor as the desktop. Comes from the overlay in ./Cursor.
+    # Same cursor as the desktop. Comes from the thedot-flake overlay.
     cursorTheme = {
       package = pkgs.thedot-cursors;
       name = "TheDot-Dark";

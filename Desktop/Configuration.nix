@@ -19,7 +19,6 @@
     ./Modules/System/Boot.nix
     ./Modules/System/Browser.nix
     ./Modules/System/Caches.nix
-    ./Modules/System/Controllers.nix
     ./Modules/System/Discovery.nix
     ./Modules/System/Display.nix
     ./Modules/System/Flatpak.nix
