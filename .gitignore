@@ -1,0 +1,30 @@
+# Nix build output and links
+result
+result-*
+build/
+*.drv
+
+# Development shells
+.direnv/
+.envrc
+
+# Secrets and local machine data
+secrets/
+*.env
+*.local
+
+# Tool and agent folders
+.freebuff/
+.cloud-attachments/
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
