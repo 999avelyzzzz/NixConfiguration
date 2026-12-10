@@ -25,8 +25,6 @@
 
     cachyos.url = "github:xddxdd/nix-cachyos-kernel";
 
-    # Standalone cursor theme flake, kept in ./Cursor.
-    # After you push that folder to GitHub, change the url to "github:USER/Cursor".
     cursor = {
       url = "github:999avelyzzzz/thedot-flake";
       inputs.nixpkgs.follows = "nixpkgs";
