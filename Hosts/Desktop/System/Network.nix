@@ -51,8 +51,8 @@
     settings.Resolve = {
       DNS = [ "192.168.0.5" ];
       FallbackDNS = "";
-      DNSSEC = "allow-downgrade";
-      DNSOverTLS = "opportunistic";
+      DNSSEC = "no";
+      DNSOverTLS = "no";
     };
   };
 

@@ -55,6 +55,13 @@ in
       zstyle ':completion:*' cache-path "$HOME/.cache/zsh/zcompcache"
       zstyle ':completion:*' list-colors "''${(s.:.)LS_COLORS}"
 
+      clear-screen-and-scrollback() {
+        printf '\e[2J\e[3J\e[H'
+        zle redisplay
+      }
+      zle -N clear-screen-and-scrollback
+      bindkey '^L' clear-screen-and-scrollback
+
       bindkey '^A' beginning-of-line
       bindkey '^[[1;5D' backward-word
       bindkey '^[[1;5C' forward-word
@@ -127,3 +134,4 @@ in
     '';
   };
 }
+
