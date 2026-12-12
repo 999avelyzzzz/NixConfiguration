@@ -15,6 +15,7 @@
     ffmpeg
     ffmpegthumbnailer
     mpv
+    mpvpaper
     libwebp
     libjxl
     librsvg
