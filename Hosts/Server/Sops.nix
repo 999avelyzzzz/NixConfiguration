@@ -7,7 +7,7 @@
   sops.useSystemdActivation = true;
 
   sops.defaultSopsFile = ./secrets.yaml;
-  sops.age.keyFile = "/home/denis/key.txt";
+  sops.age.keyFile = "/mnt/Raid/Services/Secret's Key/key.txt";
 
   sops.secrets = {
     tailscale_authkey = { };
