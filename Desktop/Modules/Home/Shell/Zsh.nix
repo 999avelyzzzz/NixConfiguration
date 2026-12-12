@@ -79,7 +79,7 @@ in
       }
 
       .nix-push() {
-        local msg="''${1:-latest}"
+        local msg="''${1:-.}"
         (cd ${repo} && git add . && git commit -m "$msg" && git push)
       }
 
