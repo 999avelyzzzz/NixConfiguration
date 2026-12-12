@@ -1,6 +1,5 @@
 {
   imports = [
-    ./Home/Bash.nix
     ./Home/Fastfetch.nix
     ./Home/Git.nix
     ./Home/Neovim.nix
