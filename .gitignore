@@ -1,0 +1,51 @@
+# Nix build output and links
+result
+result-*
+build/
+*.drv
+
+# Development shells
+.direnv/
+.envrc
+
+# VM and disk images
+*.qcow2
+*.img
+*.iso
+*.vdi
+*.vmdk
+
+# Private keys and decrypted secrets.
+# The encrypted files MUST stay in git:
+#   Hosts/Server/secrets.yaml  (encrypted values)
+#   Hosts/Server/.sops.yaml    (public age recipient only)
+# The age private key lives outside the repo (/home/denis/key.txt).
+key.txt
+age-key.txt
+*.age
+sops-age-key*
+*.pem
+id_rsa
+id_ed25519
+secrets/
+*.env
+*.local
+
+# Tool and agent folders
+.freebuff/
+.cloud-attachments/
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.bak
+*.orig
+*.rej
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
