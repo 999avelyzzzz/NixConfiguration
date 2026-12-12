@@ -9,9 +9,8 @@
 
     settings = {
       user = {
-        name = "denis";
-        # GitHub noreply address of the 5aether account.
-        email = "186336097+5aether@users.noreply.github.com";
+        name = "999avelyzzzz";
+        email = "252095466+999avelyzzzz@users.noreply.github.com";
       };
 
       init.defaultBranch = "main";
