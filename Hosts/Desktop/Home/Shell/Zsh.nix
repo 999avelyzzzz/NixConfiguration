@@ -85,6 +85,12 @@ in
         sudo nixos-rebuild switch --flake "${repo}#Desktop"
         cd "$current_dir"
       }
+      
+      .pull() {
+        local current_dir="$PWD"
+        cd "${repo}" && git pull
+        cd "$current_dir"
+      }
 
       .push() {
         local msg="''${1:-.}"
@@ -131,7 +137,10 @@ in
         (( _status )) && RPROMPT+=" %F{''${_nc_err}}''${_status}%f"
       }
       add-zsh-hook precmd _nc_precmd
+
+      if [[ -o interactive ]] && command -v fastfetch >/dev/null 2>&1; then
+        fastfetch
+      fi
     '';
   };
 }
-
