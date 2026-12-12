@@ -17,8 +17,6 @@
 
     luciole.url = "github:noctalia-dev/luciole";
 
-    umbriel.url = "github:noctalia-dev/umbriel";
-
     waterfox.url = "github:5aether/waterfox-flake";
 
     sonora.url = "github:sonorahq/sonora/stable";

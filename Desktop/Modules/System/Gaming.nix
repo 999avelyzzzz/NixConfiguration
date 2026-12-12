@@ -15,9 +15,7 @@
       remotePlay.openFirewall = true;
       dedicatedServer.openFirewall = true;
       protontricks.enable = true;
-
-      # proton-ge-bin tracks the latest GE-Proton in nixpkgs.
-      # To pin one exact build, add a custom derivation to this list.
+      package = pkgs.steamWithMillennium;
       extraCompatPackages = with pkgs; [
         proton-ge-bin
       ];

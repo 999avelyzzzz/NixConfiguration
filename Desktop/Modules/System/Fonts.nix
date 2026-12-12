@@ -8,9 +8,7 @@
     noto-fonts-cjk-sans
     noto-fonts-cjk-serif
     noto-fonts-color-emoji
-    maple-mono.NF-CN
     liberation_ttf
-    comfortaa
   ];
 
   fonts.fontconfig = {
@@ -20,9 +18,9 @@
     subpixel.rgba = "rgb";
 
     defaultFonts = {
-      monospace = [ "Iosevka Nerd Font" "Iosevka NF" "Maple Mono NF CN" "Noto Sans Mono CJK JP" ];
-      sansSerif = [ "Iosevka Nerd Font" "Comfortaa" "Noto Sans CJK JP" ];
-      serif = [ "Comfortaa" "Noto Serif CJK JP" ];
+      monospace = [ "Iosevka Nerd Font" "Iosevka NF" ];
+      sansSerif = [ "Iosevka Nerd Font" "Iosevka NF" ];
+      serif = [ "Iosevka Nerf Font" "Iosevka NF" ];
       emoji = [ "Noto Color Emoji" ];
     };
 

@@ -8,43 +8,59 @@
       krisp.enable = true;
     };
 
-    quickCss = "
-      @import url('https://raw.githubusercontent.com/refact0r/midnight-discord/refs/heads/master/themes/flavors/midnight-rose-pine.theme.css');
-    ";
-    config = {
-      useQuickCss = true;
-      frameless = false;
+  # Iosevka everywhere. This works with or without a theme.
+  quickCss = ''
+    :root {
+      --font-primary: "Iosevka Nerd Font", "Iosevka NF", sans-serif;
+      --font-display: "Iosevka Nerd Font", "Iosevka NF", sans-serif;
+      --font-headline: "Iosevka Nerd Font", "Iosevka NF", sans-serif;
+      --font-code: "Iosevka Nerd Font", "Iosevka NF", monospace;
+    }
 
-      plugins = {
-        alwaysAnimate.enable = true;
-        anonymiseFileNames.enable = true;
-        betterAudioPlayer.enable = true;
-        betterBanReasons.enable = true;
-        betterBlockedUsers.enable = true;
-        betterCommands.enable = true;
-        betterForwards.enable = true;
-        betterGifAltText.enable = true;
-        betterGifPicker.enable = true;
-        betterInvites.enable = true;
-        betterPlusReacts.enable = true;
-        betterRoleContext.enable = true;
-        betterRoleDot.enable = true;
-        betterSessions.enable = true;
-        betterSettings.enable = true;
-        betterUploadButton.enable = true;
-        biggerStreamPreview.enable = true;
-        callTimer.enable = true;
-        characterCounter.enable = true;
-        clearUrls.enable = true;
-        concatenatedComponentExtractor.enable = true;
-        copyUserUrls.enable = true;
-        crashHandler.enable = true;
-        customCommands.enable = true;
-        dearrow.enable = true;
-        declutter.enable = true;
-        disableCallIdle.enable = true;
-        disableDeepLinks.enable = true;
-        dragify.enable = true;
+    /* system24 font variables */
+    body {
+      --font: "Iosevka Nerd Font";
+      --code-font: "Iosevka Nerd Font";
+    }
+  '';
+
+  config = {
+    useQuickCss = true;
+    frameless = false;
+
+    # Noctalia writes this theme into the Equicord themes folder.
+    enabledThemes = [ "discord-system24.css" ];
+
+    plugins = {
+      alwaysAnimate.enable = true;
+      anonymiseFileNames.enable = true;
+      betterAudioPlayer.enable = true;
+      betterBanReasons.enable = true;
+      betterBlockedUsers.enable = true;
+      betterCommands.enable = true;
+      betterForwards.enable = true;
+      betterGifAltText.enable = true;
+      betterGifPicker.enable = true;
+      betterInvites.enable = true;
+      betterPlusReacts.enable = true;
+      betterRoleContext.enable = true;
+      betterRoleDot.enable = true;
+      betterSessions.enable = true;
+      betterSettings.enable = true;
+      betterUploadButton.enable = true;
+      biggerStreamPreview.enable = true;
+      callTimer.enable = true;
+      characterCounter.enable = true;
+      clearUrls.enable = true;
+      concatenatedComponentExtractor.enable = true;
+      copyUserUrls.enable = true;
+      crashHandler.enable = true;
+      customCommands.enable = true;
+      dearrow.enable = true;
+      declutter.enable = true;
+      disableCallIdle.enable = true;
+      disableDeepLinks.enable = true;
+      dragify.enable = true;
         equicordHelper.enable = true;
         exportMessages.enable = true;
         fakeNitro.enable = true;
@@ -54,11 +70,7 @@
         fixFileExtensions.enable = true;
         fixImagesQuality.enable = true;
         fixSpotifyEmbeds.enable = true;
-        fontLoader = {
-          enable = true;
-          selectedFont = "Comfortaa";
-          applyOnCodeBlocks = true;
-        };
+        fontLoader.enable = false;
         forceOwnerCrown.enable = true;
         gameActivityToggle.enable = true;
         ghosted.enable = true;

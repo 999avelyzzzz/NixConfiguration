@@ -1,12 +1,7 @@
-# Flatpak and the XDG desktop portal.
+# Flatpak. The desktop portal lives in Portal.nix.
 { ... }:
 
 {
-  xdg.portal = {
-    enable = true;
-    config.common.default = "*";
-  };
-
   services.flatpak = {
     enable = true;
     packages = [

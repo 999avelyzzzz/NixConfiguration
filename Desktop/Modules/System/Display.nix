@@ -1,4 +1,4 @@
-# Display and keyboard settings. There is no X server: Umbriel runs Wayland.
+# Display and keyboard settings. There is no X server: Hyprland runs Wayland.
 { ... }:
 
 {

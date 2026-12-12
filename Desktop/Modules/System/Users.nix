@@ -2,10 +2,13 @@
 { pkgs, ... }:
 
 {
+  # zsh for the interactive shell.
+  programs.zsh.enable = true;
+
   users.users.denis = {
     isNormalUser = true;
     description = "Denis";
-    shell = pkgs.bash;
+    shell = pkgs.zsh;
 
     extraGroups = [
       "networkmanager"

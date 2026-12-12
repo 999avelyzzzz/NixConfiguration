@@ -2,12 +2,18 @@
 { pkgs, ... }:
 
 {
+
+  programs.theDotCursor = {
+    enable = true;
+    size = 24;
+  };
+
   gtk = {
     enable = true;
 
     font = {
-      name = "Comfortaa";
-      package = pkgs.comfortaa;
+      name = "Iosevka Nerd Font";
+      package = pkgs.nerd-fonts.iosevka;
       size = 11;
     };
 
@@ -21,6 +27,5 @@
       package = pkgs.papirus-icon-theme;
     };
 
-    # The cursor comes from Cursor.nix (home.pointerCursor).
   };
 }

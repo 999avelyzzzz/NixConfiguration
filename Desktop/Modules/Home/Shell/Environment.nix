@@ -1,5 +1,5 @@
 # Session variables: editor, terminal, Wayland, GPU and app defaults.
-{ ... }:
+{ pkgs, ... }:
 
 {
   home.sessionVariables = {
@@ -12,20 +12,22 @@
 
     # Terminal
     TERMINAL = "foot";
+    SHELL = "${pkgs.zsh}/bin/zsh";
 
     # Wayland
-    NIXOS_OZONE_WL = "1";
+    # Electron apps (Discord, Freebuff, VS Code) run on XWayland.
+    # Native Wayland Electron has slow typing and stutter here.
+    ELECTRON_OZONE_PLATFORM_HINT = "x11";
     MOZ_ENABLE_WAYLAND = "1";
-    ELECTRON_OZONE_PLATFORM_HINT = "auto";
     QT_QPA_PLATFORM = "wayland;xcb";
     QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
     GDK_BACKEND = "wayland,x11";
     CLUTTER_BACKEND = "wayland";
 
     # Desktop name
-    XDG_CURRENT_DESKTOP = "Umbriel";
+    XDG_CURRENT_DESKTOP = "Hyprland";
     XDG_SESSION_TYPE = "wayland";
-    XDG_SESSION_DESKTOP = "umbriel";
+    XDG_SESSION_DESKTOP = "hyprland";
 
     # AMD GPU
     LIBVA_DRIVER_NAME = "radeonsi";

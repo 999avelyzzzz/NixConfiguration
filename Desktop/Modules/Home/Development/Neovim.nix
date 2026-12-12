@@ -28,6 +28,7 @@
     plugins = with pkgs.vimPlugins; [
       plenary-nvim
       nvim-web-devicons
+      base16-nvim
 
       alpha-nvim
       bufferline-nvim
@@ -67,8 +68,6 @@
       local transparent_groups = {
         "Normal",
         "NormalNC",
-        "NormalFloat",
-        "FloatBorder",
         "NvimTreeNormal",
         "NvimTreeNormalNC",
         "SignColumn",
@@ -81,13 +80,46 @@
         "ToggleTermNormal",
       }
 
-      local function apply_highlights()
-        vim.api.nvim_set_hl(0, "AlphaHeader", { fg = "#89b4fa", bold = true })
-        vim.api.nvim_set_hl(0, "AlphaButtons", { bold = true })
-        vim.api.nvim_set_hl(0, "AlphaShortcut", { fg = "#f38ba8", bold = true })
-        for _, group in ipairs(transparent_groups) do
-          vim.api.nvim_set_hl(0, group, { bg = "NONE", ctermbg = "NONE" })
+      -- The colors come from ~/.config/nvim/lua/matugen.lua, which matugen
+      -- writes and reloads on every update.
+      local loaded_colors, matugen = pcall(require, "matugen")
+      if loaded_colors then
+        matugen.setup()
+      end
+
+      -- Reads the color of an already defined group, so the custom groups
+      -- follow the colorscheme of matugen.
+      local function theme_color(group, fallback)
+        local ok, hl = pcall(vim.api.nvim_get_hl, 0, { name = group, link = false })
+        if ok and hl and hl.fg then
+          return string.format("#%06x", hl.fg)
         end
+        return fallback
+      end
+
+      local function theme_bg(group, fallback)
+        local ok, hl = pcall(vim.api.nvim_get_hl, 0, { name = group, link = false })
+        if ok and hl and hl.bg then
+          return string.format("#%06x", hl.bg)
+        end
+        return fallback
+      end
+
+      local function apply_highlights()
+        vim.api.nvim_set_hl(0, "AlphaHeader", { fg = theme_color("Function", "#96ccff"), bold = true })
+        vim.api.nvim_set_hl(0, "AlphaButtons", { bold = true })
+        vim.api.nvim_set_hl(0, "AlphaShortcut", { fg = theme_color("Error", "#ffb4ab"), bold = true })
+        for _, group in ipairs(transparent_groups) do
+          local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+          hl.bg = nil
+          hl.ctermbg = nil
+          vim.api.nvim_set_hl(0, group, hl)
+        end
+        -- Floating windows stay opaque, so the blur of the terminal does not
+        -- show through.
+        local float_bg = theme_bg("Normal", "#111417")
+        vim.api.nvim_set_hl(0, "NormalFloat", { fg = theme_color("Normal", "#e1e2e7"), bg = float_bg })
+        vim.api.nvim_set_hl(0, "FloatBorder", { fg = theme_color("Comment", "#8b919a"), bg = float_bg })
       end
 
       apply_highlights()
@@ -254,7 +286,7 @@
         end,
       })
 
-      require("lualine").setup()
+      require("lualine").setup({ options = { theme = "base16" } })
 
       require("bufferline").setup({
         options = { diagnostics = "nvim_lsp", show_close_icon = true, separator_style = "thin" },

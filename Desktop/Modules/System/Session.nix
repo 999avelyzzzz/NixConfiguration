@@ -17,7 +17,10 @@
   };
 
   # Wayland compositor and file manager.
-  programs.umbriel.enable = true;
+  programs.hyprland = {
+    enable = true;
+    xwayland.enable = true;
+  };
   programs.luciole.enable = true;
 
   services.dbus.enable = true;

@@ -24,6 +24,9 @@
     pciutils
     usbutils
     lm_sensors
+    eza
+    bat
+    fzf
     hwinfo
     inxi
     file
@@ -40,5 +43,8 @@
     # Disks and encryption
     gparted
     parted
+
+    # AI
+    kiro
   ];
 }

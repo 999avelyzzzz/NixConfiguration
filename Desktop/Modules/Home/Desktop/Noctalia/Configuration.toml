@@ -187,7 +187,7 @@ battery_percentage_changed = []
 battery_plugged = []
 bluetooth_disabled = []
 bluetooth_enabled = []
-colors_changed = [ "swaymsg reload" ]
+colors_changed = [ "hyprctl reload" ]
 logging_out = []
 power_profile_changed = []
 rebooting = []
@@ -195,8 +195,8 @@ session_locked = []
 session_unlocked = []
 shutting_down = []
 started = []
-theme_mode_changed = [ "swaymsg reload" ]
-wallpaper_changed = [ "swaymsg reload" ]
+theme_mode_changed = [ "hyprctl reload" ]
+wallpaper_changed = [ "hyprctl reload" ]
 wifi_disabled = []
 wifi_enabled = []
 
@@ -566,10 +566,7 @@ umbriel_overview_type_to_launch_enabled = false
     [shell.screenshot]
     annotate = false
     append_mode_suffix = true
-    close_on_copy = true
-    close_on_save = true
     confirm_region = false
-    copy_on_close = false
     copy_to_clipboard = true
     directory = ""
     filename_pattern = ""
@@ -718,8 +715,8 @@ terminal_colors = "palette"
 wallpaper_scheme = "soft"
 
     [theme.templates]
-    builtin_ids = [ "btop", "foot", "gtk3", "gtk4", "kcolorscheme", "luciole", "qt", "sway" ]
-    community_ids = [ "feishin", "discord", "fuzzel", "fastfetch", "papirus-icons" ]
+    builtin_ids = [ "btop", "foot", "gtk3", "gtk4", "hyprland", "kcolorscheme", "luciole", "qt" ]
+    community_ids = [ "feishin", "sonora", "discord", "neovim", "steam", "fuzzel", "fastfetch", "papirus-icons", "bat", "eza", "fzf" ]
     enable_builtin_templates = true
     enable_community_templates = true
 
@@ -758,7 +755,7 @@ title_scroll = "none"
 type = "active_window"
 
 [widget.clock]
-format = "{:%a %b  %-d  %I:%M%p}"
+format = "{:%a %b %-d %I:%M%p}"
 type = "clock"
 
     [widget.clock.actions]
