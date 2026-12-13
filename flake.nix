@@ -35,14 +35,19 @@
       url = "github:999avelyzzzz/thedot-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    navely = {
+      url = "path:/home/denis/Navely";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = inputs@{ self, nixpkgs, nixpkgs-stable, cachyos, cursor, ... }: {
+  outputs = inputs@{ self, nixpkgs, nixpkgs-stable, cachyos, cursor, navely, ... }: {
     nixosConfigurations.Desktop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
-        { nixpkgs.overlays = [ cachyos.overlays.pinned cursor.overlays.default ]; }
+        { nixpkgs.overlays = [ cachyos.overlays.pinned cursor.overlays.default navely.overlays.default ]; }
         ./Hosts/Desktop/Default.nix
       ];
     };

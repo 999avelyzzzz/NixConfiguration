@@ -14,6 +14,7 @@
     ./Home/Apps/Discord.nix
     ./Home/Apps/Fastfetch.nix
     ./Home/Apps/Foot.nix
+    ./Home/Apps/Millennium.nix
     ./Home/Apps/Packages.nix
     ./Home/Apps/Spicetify.nix
     ./Home/Desktop/Browser.nix

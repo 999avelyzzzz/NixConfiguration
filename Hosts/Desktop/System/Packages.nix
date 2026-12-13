@@ -3,6 +3,10 @@
 
 {
   environment.systemPackages = with pkgs; [
+
+    # Tools
+    qbittorrent
+
     # Screen capture and Wayland helpers
     grim
     slurp
@@ -10,6 +14,30 @@
     xdg-utils
     playerctl
     libnotify
+
+    # Navidrome desktop client
+    navely
+
+    # Navely runtime libraries
+    alsa-lib
+    libGL
+    libxkbcommon
+    wayland
+    vulkan-loader
+    libx11
+    libxcursor
+    libxi
+    libxrandr
+    libxext
+
+    # Navely build toolchain
+    cargo
+    rustc
+    rustfmt
+    clippy
+    rust-analyzer
+    pkg-config
+    gcc
 
     # Media
     ffmpeg

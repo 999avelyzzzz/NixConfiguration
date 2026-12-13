@@ -170,6 +170,23 @@
         "type": "github"
       }
     },
+    "navely": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797123079,
+        "narHash": "sha256-50AI55MlfWZQuAVhxTroqAROAzQ0vQ1JowitOhjq/IQ=",
+        "path": "/home/denis/Navely",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/denis/Navely",
+        "type": "path"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -414,6 +431,7 @@
         "home-manager": "home-manager",
         "home-manager-stable": "home-manager-stable",
         "luciole": "luciole",
+        "navely": "navely",
         "nix-flatpak": "nix-flatpak",
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs_4",
