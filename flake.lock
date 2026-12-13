@@ -177,14 +177,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1797123079,
-        "narHash": "sha256-50AI55MlfWZQuAVhxTroqAROAzQ0vQ1JowitOhjq/IQ=",
-        "path": "/home/denis/Navely",
-        "type": "path"
+        "lastModified": 1797129020,
+        "narHash": "sha256-KEuruh5L8YuP90FQO+fKHIraJNY+bbNe28VBeocC+zI=",
+        "owner": "999avelyzzzz",
+        "repo": "Navely",
+        "rev": "6358d065ce973bdc077f8545238e1ba5b4281a1f",
+        "type": "github"
       },
       "original": {
-        "path": "/home/denis/Navely",
-        "type": "path"
+        "owner": "999avelyzzzz",
+        "repo": "Navely",
+        "type": "github"
       }
     },
     "nix-darwin": {

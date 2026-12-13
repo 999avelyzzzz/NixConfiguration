@@ -37,7 +37,7 @@
     };
 
     navely = {
-      url = "path:/home/denis/Navely";
+      url = "github:999avelyzzzz/Navely";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
