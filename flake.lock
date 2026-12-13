@@ -177,11 +177,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797131348,
-        "narHash": "sha256-GI+Qr2jSwAdO6T/YbG7MCzKklBONNFUlK5LwLXGNzjM=",
+        "lastModified": 1797132172,
+        "narHash": "sha256-F+j5IwsVCzaC5uI4ejl++jJYUltAcP7yifDJItYtuas=",
         "owner": "999avelyzzzz",
         "repo": "Navely",
-        "rev": "84baab318317f7bb50e3bfcd10e5d2c73296df66",
+        "rev": "cbf5d77a531d4d7fc3695e03f2c3b0dc6872b4fb",
         "type": "github"
       },
       "original": {
