@@ -6,6 +6,7 @@
 
     # Tools
     qbittorrent
+    winetricks
 
     # Screen capture and Wayland helpers
     grim
