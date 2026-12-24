@@ -1,0 +1,52 @@
+{
+  "logo": {
+    "source": "nixos_small",
+    "padding": {
+      "top": 1,
+      "right": 4
+    },
+    "color": {
+      "1": "#c763ff",
+      "2": "#c863dc"
+    }
+  },
+  "display": {
+    "separator": "  ",
+    "color": {
+      "keys": "#c7bfff",
+      "title": "#c8c3dc"
+    },
+    "percent": {
+      "color": {
+        "green": "#ecb8ce",
+        "yellow": "#c7bfff",
+        "red": "#ff9797"
+      }
+    }
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": ""
+    },
+    {
+      "type": "separator",
+      "string": "─"
+    },
+    "os",
+    "kernel",
+    "wm",
+    "shell",
+    "uptime",
+    "packages",
+    "break",
+    "cpu",
+    "gpu",
+    "memory",
+    "break",
+    {
+      "type": "media",
+      "format": "{title} - {artist} - {progress} [{status}]"
+    }
+  ]
+}

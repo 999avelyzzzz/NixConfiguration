@@ -1,5 +1,5 @@
-# Performance and lifetime tuning: zram, kernel sysctls, TRIM, garbage collection.
-{ pkgs, ... }:
+# Performance and lifetime tuning: zram, kernel sysctls, TRIM, thermal and power.
+{ ... }:
 
 {
   # Compressed swap in RAM. Keeps the disk quiet and the system fast.
@@ -17,8 +17,7 @@
     "vm.swappiness" = 180;
     "vm.page-cluster" = 0;
 
-    # Steam and Proton games.
-    "vm.max_map_count" = 2147483642;
+    # Desktop responsiveness.
     "vm.vfs_cache_pressure" = 50;
     "vm.dirty_background_bytes" = 67108864;
     "vm.dirty_bytes" = 268435456;
@@ -49,16 +48,6 @@
   powerManagement.enable = true;
   services.upower.enable = true;
 
-  # Automatic store optimisation and garbage collection.
-  nix.optimise.automatic = true;
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 14d";
-  };
-
   # Hardening that costs nothing.
   boot.kernel.sysctl."kernel.yama.ptrace_scope" = 1;
-
-  environment.systemPackages = with pkgs; [ btop fastfetch ];
 }

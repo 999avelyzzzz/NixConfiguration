@@ -4,9 +4,12 @@
 {
   environment.systemPackages = with pkgs; [
 
+    # Web
+    librewolf
+
     # Tools
     qbittorrent
-    winetricks
+    tmux
 
     # Screen capture and Wayland helpers
     grim
@@ -16,31 +19,8 @@
     playerctl
     libnotify
 
-    # Navidrome desktop client
-    navely
-
-    # Navely runtime libraries
-    alsa-lib
-    libGL
-    libxkbcommon
-    wayland
-    vulkan-loader
-    libx11
-    libxcursor
-    libxi
-    libxrandr
-    libxext
-
-    # Navely build toolchain
-    cargo
-    rustc
-    rustfmt
-    clippy
-    rust-analyzer
-    pkg-config
-    gcc
-
     # Media
+    libcanberra-gtk3
     ffmpeg
     ffmpegthumbnailer
     mpv
@@ -51,6 +31,8 @@
     imagemagick
 
     # System tools
+    btop
+    fastfetch
     pciutils
     usbutils
     lm_sensors
@@ -76,5 +58,8 @@
 
     # AI
     kiro
+
+    python3
+
   ];
 }

@@ -24,7 +24,7 @@
       emoji = [ "Noto Color Emoji" ];
     };
 
-    # The noctalia config asks for "Iosevka NF". Nerd Fonts v3 names the family
+    # Some configs ask for "Iosevka NF". Nerd Fonts v3 names the family
     # "Iosevka Nerd Font", so add an alias for the old name.
     localConf = ''
       <?xml version="1.0"?>

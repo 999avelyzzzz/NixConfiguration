@@ -82,7 +82,7 @@
 
       -- The colors come from ~/.config/nvim/lua/matugen.lua, which matugen
       -- writes and reloads on every update.
-      local loaded_colors, matugen = pcall(require, "matugen")
+      local loaded_colors, matugen = pcall(require, 'matugen')
       if loaded_colors then
         matugen.setup()
       end

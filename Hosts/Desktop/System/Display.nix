@@ -1,4 +1,4 @@
-# Display and keyboard settings. There is no X server: Hyprland runs Wayland.
+# Display and keyboard settings. There is no X server: Niri runs Wayland.
 { ... }:
 
 {
@@ -10,7 +10,7 @@
 
   console.keyMap = "it2";
 
-  # DDC/CI for ddcutil and the brightness slider of noctalia.
+  # DDC/CI for ddcutil and Mandara's external monitor brightness.
   hardware.i2c.enable = true;
   services.udev.extraRules = ''
     KERNEL=="i2c-[0-9]*", GROUP="i2c", MODE="0660"

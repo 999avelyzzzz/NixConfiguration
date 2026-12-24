@@ -21,9 +21,15 @@
 
     nixcord.url = "github:4evy/nixcord";
 
-    luciole.url = "github:noctalia-dev/luciole";
+    mandara = {
+      url = "github:theHamdiz/mandara";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-    waterfox.url = "github:5aether/waterfox-flake";
+    skwir = {
+      url = "github:skwir-org/skwir";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     sonora.url = "github:sonorahq/sonora/stable";
 
@@ -36,18 +42,18 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    navely = {
-      url = "github:999avelyzzzz/Navely";
+    pengvin = {
+      url = "git+https://iris.radicle.network/z2K8fticzSEZb5PF9YDFk2GHY3V3b.git?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, nixpkgs-stable, cachyos, cursor, navely, ... }: {
+  outputs = inputs@{ self, nixpkgs, nixpkgs-stable, cachyos, cursor, ... }: {
     nixosConfigurations.Desktop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
-        { nixpkgs.overlays = [ cachyos.overlays.pinned cursor.overlays.default navely.overlays.default ]; }
+        { nixpkgs.overlays = [ cachyos.overlays.pinned cursor.overlays.default ]; }
         ./Hosts/Desktop/Default.nix
       ];
     };

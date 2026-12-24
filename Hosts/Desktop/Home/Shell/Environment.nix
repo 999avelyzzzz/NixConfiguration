@@ -1,8 +1,11 @@
-# Session variables: editor, terminal, Wayland, GPU and app defaults.
-{ pkgs, ... }:
+# Session variables: editor, terminal, Wayland and GPU defaults.
+{ config, pkgs, ... }:
 
 {
   home.sessionVariables = {
+    # Explicit XDG path, used by tmux's generated theme include.
+    XDG_CONFIG_HOME = "${config.home.homeDirectory}/.config";
+
     # Editor and pager
     EDITOR = "nvim";
     VISUAL = "nvim";
@@ -20,21 +23,19 @@
     ELECTRON_OZONE_PLATFORM_HINT = "x11";
     MOZ_ENABLE_WAYLAND = "1";
     QT_QPA_PLATFORM = "wayland;xcb";
+    QT_QPA_PLATFORMTHEME = "qt5ct";
     QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
     GDK_BACKEND = "wayland,x11";
     CLUTTER_BACKEND = "wayland";
 
     # Desktop name
-    XDG_CURRENT_DESKTOP = "Hyprland";
+    XDG_CURRENT_DESKTOP = "niri";
     XDG_SESSION_TYPE = "wayland";
-    XDG_SESSION_DESKTOP = "hyprland";
+    XDG_SESSION_DESKTOP = "niri";
 
     # AMD GPU
     LIBVA_DRIVER_NAME = "radeonsi";
     VDPAU_DRIVER = "radeonsi";
-
-    # Steam: extra Proton builds from the user folder
-    STEAM_EXTRA_COMPAT_TOOLS_PATHS = "$HOME/.steam/root/compatibilitytools.d";
   };
 
   home.sessionPath = [

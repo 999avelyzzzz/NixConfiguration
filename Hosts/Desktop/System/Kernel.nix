@@ -13,17 +13,12 @@
     enable = true;
     enableBootloader = true;
   };
-  services.epic-eac.enable = true;
 
   boot.kernelModules = [
     "i2c-dev"
     "hid_apple"
-    "hid-playstation"
-    "uinput"
     "wireguard"
     "ntfs3"
-    "tcp_bbr"
-    "sch_cake"
   ];
 
   boot.kernelParams = [

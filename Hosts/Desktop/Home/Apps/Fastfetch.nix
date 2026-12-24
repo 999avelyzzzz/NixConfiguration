@@ -1,44 +1,33 @@
-# Fastfetch: minimal layout with Nerd Font icons. The colours come from the
-# Noctalia palette in ~/.config/luciole/colors.toml, so the output follows
-# the wallpaper.
-{ pkgs, ... }:
+# Fastfetch: minimal layout, Nerd Font icons and colors from Mandara's template.
+{ config, pkgs, ... }:
 
 let
+  repoConfig = "${config.home.homeDirectory}/NixConfiguration/Hosts/Desktop/Home/Apps/Fastfetch/config.jsonc";
+
   script = ''
     set -eu
 
-    palette="''${XDG_CONFIG_HOME:-$HOME/.config}/luciole/colors.toml"
     cache="''${XDG_CACHE_HOME:-$HOME/.cache}/fastfetch"
+    config_dir="''${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch"
+    config_file="$config_dir/config.jsonc"
+    jq="${pkgs.jq}/bin/jq"
+
+    # Use our config, unless the caller gives a config of its own.
+    for arg in "$@"; do
+      case "$arg" in
+        -c|--config|--config=*|-c*) exec ${pkgs.fastfetch}/bin/fastfetch --key-type icon "$@";;
+      esac
+    done
+
     mkdir -p "$cache"
 
-    # Fallback colours, used only if the palette file is missing.
-    primary="#92bcc5"
-    primary_container="#336772"
-    secondary="#97a5c0"
-    error="#fd4663"
-    dim="#afb5b6"
-
-    if [ -r "$palette" ]; then
-      # Read the top [colors] block only. [dark] and [light] come after it.
-      while IFS='=' read -r key value; do
-        case "$key" in
-          "[dark]"*|"[light]"*) break ;;
-        esac
-        key="''${key// /}"
-        value="''${value// /}"
-        value="''${value//\"/}"
-        [ -n "$value" ] || continue
-        case "$key" in
-          primary) primary="$value" ;;
-          primary_container) primary_container="$value" ;;
-          secondary) secondary="$value" ;;
-          error) error="$value" ;;
-          on_surface_variant) dim="$value" ;;
-        esac
-      done < "$palette"
+    if [ ! -f "$config_file" ]; then
+      exec ${pkgs.fastfetch}/bin/fastfetch --key-type icon "$@"
     fi
 
-    # Shades of primary for the logo. One colour alone would look flat.
+    # Mandara updates config.jsonc with the current theme colors.
+    primary="$("$jq" -r '.display.color.keys // "#ffb1c0"' "$config_file")"
+
     shade() {
       local r=$((16#''${1:1:2})) g=$((16#''${1:3:2})) b=$((16#''${1:5:2}))
       r=$((r * $2 / 100))
@@ -47,12 +36,12 @@ let
       printf '#%02x%02x%02x' "$r" "$g" "$b"
     }
 
-    l1="$primary"
-    l2="$(shade "$primary" 85)"
-    l3="$(shade "$primary" 70)"
-    l4="$(shade "$primary" 55)"
-    l5="$(shade "$primary" 40)"
-    l6="$(shade "$primary" 30)"
+    l1="$("$jq" -r '.logo.color."1" // "#ffb693"' "$config_file")"
+    l2="$(shade "$l1" 85)"
+    l3="$(shade "$l1" 70)"
+    l4="$(shade "$l1" 55)"
+    l5="$(shade "$l1" 40)"
+    l6="$(shade "$l1" 30)"
 
     # Title: user icon and name | host icon and hostname. Same colour.
     pr=$((16#''${primary:1:2}))
@@ -60,62 +49,25 @@ let
     pb=$((16#''${primary:5:2}))
     user="$(id -un)"
     host="$(hostname)"
-    title='\u001b[38;2;'"$pr"';'"$pg"';'"$pb"'m\uf007  '"$user"' | \uf108  '"$host"'\u001b[0m'
+    printf -v title '\u001b[38;2;%s;%s;%sm\uf007  %s | \uf108  %s\u001b[0m' "$pr" "$pg" "$pb" "$user" "$host"
 
-    cat > "$cache/config.jsonc" <<EOF
-    {
-      "logo": {
-        "source": "nixos_small",
-        "padding": { "top": 1, "right": 4 },
-        "color": {
-          "1": "$l1",
-          "2": "$l2",
-          "3": "$l3",
-          "4": "$l4",
-          "5": "$l5",
-          "6": "$l6"
-        }
-      },
-      "display": {
-        "separator": "  ",
-        "color": {
-          "keys": "$primary"
-        },
-        "percent": {
-          "color": { "green": "$secondary", "yellow": "$dim", "red": "$error" }
-        }
-      },
-      "modules": [
-        { "type": "custom", "format": "$title" },
-        { "type": "separator", "string": "─" },
-        "os",
-        "kernel",
-        "wm",
-        "shell",
-        "uptime",
-        "packages",
-        "break",
-        "cpu",
-        "gpu",
-        "memory",
-        "break",
-        { "type": "media", "format": "{title} - {artist} - {progress} [{status}]" }
-      ]
-    }
-    EOF
-
-    # Use our config, unless the caller gives a config of its own.
-    for arg in "$@"; do
-      case "$arg" in
-        -c|--config|--config=*|-c*) exec ${pkgs.fastfetch}/bin/fastfetch --key-type icon "$@" ;;
-      esac
-    done
+    "$jq" \
+      --arg title "$title" \
+      --arg l2 "$l2" --arg l3 "$l3" --arg l4 "$l4" --arg l5 "$l5" --arg l6 "$l6" \
+      '.modules[0] = { "type": "custom", "format": $title }
+       | .logo.color = ((.logo.color // {}) + { "2": $l2, "3": $l3, "4": $l4, "5": $l5, "6": $l6 })' \
+      "$config_file" > "$cache/config.jsonc"
 
     exec ${pkgs.fastfetch}/bin/fastfetch --key-type icon -c "$cache/config.jsonc" "$@"
   '';
 in
 {
-  # This wrapper replaces the plain fastfetch, so the colours are always fresh.
+  # Mandara writes the theme colors into this file, so keep it in the dotfiles
+  # repository and link it out of the store to stay writable.
+  xdg.configFile."fastfetch/config.jsonc".source =
+    config.lib.file.mkOutOfStoreSymlink repoConfig;
+
+  # This wrapper adds the dynamic title and the logo shades on top of that config.
   # ~/.local/bin comes first in PATH.
   home.file.".local/bin/fastfetch" = {
     executable = true;

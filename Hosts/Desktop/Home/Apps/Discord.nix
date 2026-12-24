@@ -2,9 +2,10 @@
   programs.nixcord = {
     enable = true;
     user = "denis";
-    discord = {
+    discord.electron = {
+      enable = true;
       branches = [ "stable" ];
-      equicord.enable = true;
+      clientMod = "equicord";
       krisp.enable = true;
     };
 
@@ -26,10 +27,8 @@
 
   config = {
     useQuickCss = true;
+    enabledThemes = [ "noctalia.theme.css" ];
     frameless = false;
-
-    # Noctalia writes this theme into the Equicord themes folder.
-    enabledThemes = [ "discord-system24.css" ];
 
     plugins = {
       alwaysAnimate.enable = true;
